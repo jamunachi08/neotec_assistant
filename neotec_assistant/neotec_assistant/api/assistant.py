@@ -16,18 +16,26 @@ def _settings():
     return frappe.get_single("Assistant Settings")
 
 
+<<<<<<< HEAD
 def _complete(messages, temperature=0.1, json_mode=False):
+=======
+def _complete(messages, temperature=0.1):
+>>>>>>> 873216d0c84ff3cea259042177dbcfecb47ece6c
     s = _settings()
     if not s.ai_endpoint:
         return None
     import requests
     headers = {"Content-Type": "application/json"}
+<<<<<<< HEAD
     # Local backends (Ollama, llama.cpp, vLLM, LM Studio) require no key —
     # only attach an Authorization header when one is actually configured.
+=======
+>>>>>>> 873216d0c84ff3cea259042177dbcfecb47ece6c
     key = s.get_password("ai_api_key") if s.ai_api_key else None
     if key:
         headers["Authorization"] = f"Bearer {key}"
     endpoint = s.ai_endpoint.rstrip("/") + "/chat/completions"
+<<<<<<< HEAD
     payload = {
         "model": s.ai_model or "qwen2.5",
         "messages": messages,
@@ -45,6 +53,11 @@ def _complete(messages, temperature=0.1, json_mode=False):
         timeout = 120
     try:
         resp = requests.post(endpoint, headers=headers, json=payload, timeout=timeout)
+=======
+    payload = {"model": s.ai_model or "llama3", "messages": messages, "stream": False, "temperature": temperature}
+    try:
+        resp = requests.post(endpoint, headers=headers, json=payload, timeout=60)
+>>>>>>> 873216d0c84ff3cea259042177dbcfecb47ece6c
         resp.raise_for_status()
         data = resp.json()
         return data.get("choices", [{}])[0].get("message", {}).get("content", "") if isinstance(data, dict) else ""
@@ -72,7 +85,11 @@ def _extract_lead(message, prior):
     out = _complete([
         {"role": "system", "content": sys},
         {"role": "user", "content": f"Known so far: {json.dumps(prior)}\nNew message: {message}"},
+<<<<<<< HEAD
     ], json_mode=True)
+=======
+    ])
+>>>>>>> 873216d0c84ff3cea259042177dbcfecb47ece6c
     data = _json_from(out)
     merged = dict(prior or {})
     for k in _FIELDS:

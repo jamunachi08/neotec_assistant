@@ -1,4 +1,5 @@
 {
+<<<<<<< HEAD
  "actions": [],
  "creation": "2026-01-01 00:00:00",
  "doctype": "DocType",
@@ -120,3 +121,26 @@
  "sort_field": "modified",
  "sort_order": "DESC"
 }
+=======
+ "actions": [], "creation": "2026-01-01 00:00:00", "doctype": "DocType", "engine": "InnoDB", "issingle": 1,
+ "field_order": ["enabled","sb_ai","ai_endpoint","ai_model","ai_api_key","sb_lead","language","auto_submit","lead_source","sb_ch","channel_token","welcome_message"],
+ "fields": [
+  {"fieldname": "enabled", "fieldtype": "Check", "label": "Assistant Enabled", "default": "1"},
+  {"fieldname": "sb_ai", "fieldtype": "Section Break", "label": "AI Endpoint (OpenAI-compatible)"},
+  {"fieldname": "ai_endpoint", "fieldtype": "Data", "label": "AI Endpoint (e.g. https://host/v1)"},
+  {"fieldname": "ai_model", "fieldtype": "Data", "label": "Model", "default": "claude-haiku-4-5"},
+  {"fieldname": "ai_api_key", "fieldtype": "Password", "label": "API Key"},
+  {"fieldname": "sb_lead", "fieldtype": "Section Break", "label": "Lead Capture"},
+  {"fieldname": "language", "fieldtype": "Select", "label": "Default Language", "options": "en\nar", "default": "en"},
+  {"fieldname": "auto_submit", "fieldtype": "Check", "label": "Auto-submit created documents (else draft)", "default": "0"},
+  {"fieldname": "lead_source", "fieldtype": "Data", "label": "Default Lead Source", "default": "Chatbot"},
+  {"fieldname": "sb_ch", "fieldtype": "Section Break", "label": "Channel"},
+  {"fieldname": "channel_token", "fieldtype": "Password", "label": "Channel Token (shared secret for web/WhatsApp)"},
+  {"fieldname": "welcome_message", "fieldtype": "Small Text", "label": "Welcome Message", "default": "Hi! Tell me your name, contact and what you need \u2014 I\u2019ll get the right person to reach out."}
+ ],
+ "links": [], "modified": "2026-01-01 00:00:00", "module": "Neotec Assistant",
+ "name": "Assistant Settings", "owner": "Administrator",
+ "permissions": [{"create": 1,"delete": 1,"email": 1,"export": 1,"print": 1,"read": 1,"report": 1,"role": "System Manager","share": 1,"write": 1}],
+ "sort_field": "modified", "sort_order": "DESC"
+}
+>>>>>>> 873216d0c84ff3cea259042177dbcfecb47ece6c
