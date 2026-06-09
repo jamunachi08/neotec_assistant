@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Neotec Assistant</title>
+<style>
+  :root { --brand:#2A2440; --accent:#1FB6A6; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; background:#f4f5f7; }
+  .nt-wrap { max-width:440px; margin:0 auto; height:100vh; display:flex; flex-direction:column; background:#fff; }
+  .nt-head { background:linear-gradient(120deg,#2A2440,#42376F 60%,#1FB6A6); color:#fff; padding:16px 18px; }
+  .nt-head h1 { margin:0; font-size:16px; } .nt-head p { margin:3px 0 0; font-size:12px; opacity:.85; }
+  .nt-log { flex:1; overflow:auto; padding:16px; display:flex; flex-direction:column; gap:10px; }
+  .nt-msg { max-width:80%; padding:9px 13px; border-radius:14px; font-size:14px; line-height:1.45; white-space:pre-wrap; }
+  .nt-user { align-self:flex-end; background:#6c5ce7; color:#fff; border-bottom-right-radius:4px; }
+  .nt-bot  { align-self:flex-start; background:#eef0f4; color:#1f2430; border-bottom-left-radius:4px; }
+  .nt-in { display:flex; gap:8px; padding:12px; border-top:1px solid #ececf0; }
+  .nt-in input { flex:1; border:1px solid #d9d9e0; border-radius:10px; padding:11px 12px; font-size:14px; }
+  .nt-in button { border:0; border-radius:10px; padding:0 16px; background:var(--accent); color:#fff; font-weight:700; cursor:pointer; }
+  .nt-note { font-size:11px; color:#9a948a; text-align:center; padding:6px; }
+</style>
+</head>
+<body>
+<div class="nt-wrap">
+  <div class="nt-head"><h1>Neotec Assistant</h1><p>Tell us what you need — we'll get back to you.</p></div>
+  <div id="log" class="nt-log"></div>
+  <div class="nt-in">
+    <input id="msg" placeholder="Type your message…" autocomplete="off" />
+    <button id="send">Send</button>
+  </div>
+  <div class="nt-note">Powered by Neotec</div>
+</div>
+<script>
+// Config: set the channel token (must match Assistant Settings → Channel Token).
+// When embedding, pass via querystring: /neotalk?token=YOURTOKEN
+var TOKEN = new URLSearchParams(location.search).get("token") || "";
+var SESSION = "web-" + Math.random().toString(36).slice(2, 12);
+var API = "/api/method/neotec_assistant.neotec_assistant.api.assistant.chat";
+var log = document.getElementById("log"), input = document.getElementById("msg"), btn = document.getElementById("send");
+
+function add(role, text) {
+  var d = document.createElement("div");
+  d.className = "nt-msg " + (role === "user" ? "nt-user" : "nt-bot");
+  d.textContent = text; log.appendChild(d); log.scrollTop = log.scrollHeight;
+}
+async function send(text) {
+  add("user", text);
+  try {
+    var r = await fetch(API, {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message: text, session: SESSION, channel: "web", token: TOKEN })
+    });
+    var j = await r.json();
+    var m = j.message || j;            // Frappe wraps whitelisted returns in {message: ...}
+    if (m && m.session) SESSION = m.session;
+    add("bot", (m && m.reply) || "Sorry, something went wrong.");
+  } catch (e) { add("bot", "Network error. Please try again."); }
+}
+btn.onclick = function () { var t = input.value.trim(); if (!t) return; input.value = ""; send(t); };
+input.addEventListener("keydown", function (e) { if (e.key === "Enter") btn.onclick(); });
+// greeting
+send("");
+</script>
+</body>
+</html>
