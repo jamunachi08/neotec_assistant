@@ -1,0 +1,122 @@
+{
+ "actions": [],
+ "creation": "2026-01-01 00:00:00",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "issingle": 1,
+ "field_order": [
+  "enabled",
+  "sb_ai",
+  "ai_endpoint",
+  "ai_model",
+  "ai_api_key",
+  "ai_timeout",
+  "sb_lead",
+  "language",
+  "auto_submit",
+  "lead_source",
+  "sb_ch",
+  "channel_token",
+  "welcome_message"
+ ],
+ "fields": [
+  {
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Assistant Enabled",
+   "default": "1"
+  },
+  {
+   "fieldname": "sb_ai",
+   "fieldtype": "Section Break",
+   "label": "AI Endpoint (OpenAI-compatible \u2014 Ollama, llama.cpp, vLLM, LM Studio)"
+  },
+  {
+   "fieldname": "ai_endpoint",
+   "fieldtype": "Data",
+   "label": "AI Endpoint",
+   "description": "OpenAI-compatible base URL ending in /v1. Local Ollama: http://localhost:11434/v1 (use the host's LAN IP or a reachable URL if ERPNext runs on a different machine, e.g. Frappe Cloud)."
+  },
+  {
+   "fieldname": "ai_model",
+   "fieldtype": "Data",
+   "label": "Model",
+   "default": "qwen2.5",
+   "description": "Ollama model tag. qwen2.5 \u2014 strong bilingual + reliable JSON (default). llama3.1 \u2014 solid general. iKhalid/ALLaM:7b \u2014 Saudi SDAIA Arabic-first, best for Arabic. Run 'ollama pull <model>' first."
+  },
+  {
+   "fieldname": "ai_api_key",
+   "fieldtype": "Password",
+   "label": "API Key",
+   "description": "Leave blank for local models (Ollama/llama.cpp). Only needed for hosted providers."
+  },
+  {
+   "fieldname": "ai_timeout",
+   "fieldtype": "Int",
+   "label": "Request Timeout (seconds)",
+   "default": "120",
+   "description": "Local models on CPU can be slow on first call (cold model load). 120s is a safe default."
+  },
+  {
+   "fieldname": "sb_lead",
+   "fieldtype": "Section Break",
+   "label": "Lead Capture"
+  },
+  {
+   "fieldname": "language",
+   "fieldtype": "Select",
+   "label": "Default Language",
+   "options": "en\nar",
+   "default": "en"
+  },
+  {
+   "fieldname": "auto_submit",
+   "fieldtype": "Check",
+   "label": "Auto-submit created documents (else draft)",
+   "default": "0"
+  },
+  {
+   "fieldname": "lead_source",
+   "fieldtype": "Data",
+   "label": "Default Lead Source",
+   "default": "Chatbot"
+  },
+  {
+   "fieldname": "sb_ch",
+   "fieldtype": "Section Break",
+   "label": "Channel"
+  },
+  {
+   "fieldname": "channel_token",
+   "fieldtype": "Password",
+   "label": "Channel Token (shared secret for web/WhatsApp)"
+  },
+  {
+   "fieldname": "welcome_message",
+   "fieldtype": "Small Text",
+   "label": "Welcome Message",
+   "default": "Hi! Tell me your name, contact and what you need \u2014 I\u2019ll get the right person to reach out."
+  }
+ ],
+ "links": [],
+ "modified": "2026-01-01 00:00:00",
+ "module": "Neotec Assistant",
+ "name": "Assistant Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

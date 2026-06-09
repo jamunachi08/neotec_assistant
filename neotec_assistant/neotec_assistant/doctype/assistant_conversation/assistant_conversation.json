@@ -1,0 +1,19 @@
+{
+ "actions": [], "creation": "2026-01-01 00:00:00", "doctype": "DocType", "engine": "InnoDB", "autoname": "hash",
+ "field_order": ["session","channel","status","intent","title","created_doctype","created_docname","transcript","partial_data"],
+ "fields": [
+  {"fieldname": "session", "fieldtype": "Data", "label": "Session", "in_list_view": 1, "in_standard_filter": 1},
+  {"fieldname": "channel", "fieldtype": "Select", "label": "Channel", "options": "web\nwhatsapp", "default": "web", "in_list_view": 1, "in_standard_filter": 1},
+  {"fieldname": "status", "fieldtype": "Select", "label": "Status", "options": "Collecting\nCreated\nClosed", "default": "Collecting", "in_list_view": 1, "in_standard_filter": 1},
+  {"fieldname": "intent", "fieldtype": "Data", "label": "Intent", "in_list_view": 1},
+  {"fieldname": "title", "fieldtype": "Data", "label": "Title", "in_list_view": 1},
+  {"fieldname": "created_doctype", "fieldtype": "Data", "label": "Created DocType"},
+  {"fieldname": "created_docname", "fieldtype": "Data", "label": "Created Document"},
+  {"fieldname": "transcript", "fieldtype": "Code", "label": "Transcript (JSON)", "options": "JSON"},
+  {"fieldname": "partial_data", "fieldtype": "Code", "label": "Collected Data (JSON)", "options": "JSON"}
+ ],
+ "links": [], "modified": "2026-01-01 00:00:00", "module": "Neotec Assistant",
+ "name": "Assistant Conversation", "owner": "Administrator",
+ "permissions": [{"create": 1,"delete": 1,"email": 1,"export": 1,"print": 1,"read": 1,"report": 1,"role": "System Manager","share": 1,"write": 1}],
+ "sort_field": "modified", "sort_order": "DESC"
+}
